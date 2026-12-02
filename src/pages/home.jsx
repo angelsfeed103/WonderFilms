@@ -13,8 +13,8 @@ const HomePage = ({
 }) => {
     const filterFilms = films.filter((film) => {
         return (
-            film.title.toLowerCase().includes(filter.toLowerCase()) ||
-            film.director.toLowerCase().includes(filter.toLowerCase())
+            film.name.toLowerCase().includes(filter.toLowerCase()) ||
+            film.genres.join(" ").toLowerCase().includes(filter.toLowerCase())
         );
     });
 
@@ -33,17 +33,17 @@ const HomePage = ({
                 />
 
                 <div className="controls">
-                    <label htmlFor="limit">Show: </label>
+                    <label htmlFor="limit">Show page: </label>
 
                     <select
                         value={limit}
                         id="limit"
                         onChange={(e) => setLimit(Number(e.target.value))}
                     >
-                        <option value="5">5</option>
-                        <option value="10">10</option>
-                        <option value="15">15</option>
-                        <option value="20">20</option>
+                        <option value="0">Page 1</option>
+                        <option value="1">Page 2</option>
+                        <option value="2">Page 3</option>
+                        <option value="3">Page 4</option>
                     </select>
                 </div>
             </div>

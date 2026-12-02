@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { Routes, Route } from "react-router";
 
-const API_URL = "https://ghibliapi.vercel.app/films";
+const API_URL = "https://api.tvmaze.com/shows";
 
 import HomePage from "./pages/home";
 import AboutPage from "./pages/about";
@@ -15,12 +15,15 @@ const App = () => {
     const [films, setFilms] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const [limit, setLimit] = useState(10);
+    const [limit, setLimit] = useState(0);
     const [filter, setFilter] = useState("");
 
     // when app mounts
     useEffect(() => {
-        fetch(`${API_URL}?limit=${limit}`)
+        setLoading(true);
+        setError(null);
+
+        fetch(`${API_URL}?page=${limit}`)
             .then((res) => {
                 if (!res.ok) throw new Error("Fail to fetch data!");
                 return res.json();
