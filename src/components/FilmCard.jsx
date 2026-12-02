@@ -1,4 +1,3 @@
-
 import { Link } from "react-router";
 
 const FilmCard = ({ film }) => {
@@ -7,22 +6,22 @@ const FilmCard = ({ film }) => {
             <div className="coin-card">
                 <div className="coin-header">
                     <img
-                        src={film.image}
-                        alt={film.title}
+                        src={film.image?.medium}
+                        alt={film.name}
                         className="coin-image"
                     />
 
                     <div>
-                        <h2>{film.title}</h2>
-                        <p className="symbol">{film.release_date}</p>
+                        <h2>{film.name}</h2>
+                        <p className="symbol">{film.premiered}</p>
                     </div>
                 </div>
 
-                <p>Director: {film.director}</p>
+                <p>Genres: {film.genres.join(", ")}</p>
 
-                <p>Producer: {film.producer}</p>
+                <p>Status: {film.status}</p>
 
-                <p>Rating: {film.rt_score}%</p>
+                <p>Rating: {film.rating.average || "Not rated"}</p>
             </div>
         </Link>
     );

@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router";
 
-const API_URL = "https://ghibliapi.vercel.app/films";
+const API_URL = "https://api.tvmaze.com/shows";
 
 const FilmDetailsPage = () => {
     const { id } = useParams();
@@ -45,7 +45,7 @@ const FilmDetailsPage = () => {
             <Link to="/">Back to Home</Link>
 
             <h1 className="coin-detail-title">
-                {film ? film.title : "Film Details"}
+                {film ? film.name : "Series Details"}
             </h1>
 
             {loading && <p>Loading...</p>}
@@ -54,26 +54,40 @@ const FilmDetailsPage = () => {
 
             {!loading && !error && film && (
                 <>
-                    <img
-                        src={film.image}
-                        alt={film.title}
-                        className="coin-details-image"
-                    />
+                    {film.image && (
+                        <img
+                            src={film.image.original || film.image.medium}
+                            alt={film.name}
+                            className="coin-details-image"
+                        />
+                    )}
 
-                    <p>{film.description}</p>
+                    <p>
+                        {film.summary
+                            ? film.summary.replace(/<[^>]*>/g, "")
+                            : "No description available."}
+                    </p>
 
                     <div className="coin-details-info">
-                        <h3>Original Title: {film.original_title}</h3>
+                        <h3>Language: {film.language}</h3>
 
-                        <h4>Director: {film.director}</h4>
+                        <h4>Genres: {film.genres.join(", ")}</h4>
 
-                        <h4>Producer: {film.producer}</h4>
+                        <h4>Status: {film.status}</h4>
 
-                        <h4>Release Date: {film.release_date}</h4>
+                        <h4>Premiered: {film.premiered || "Unknown"}</h4>
 
-                        <h4>Running Time: {film.running_time} minutes</h4>
+                        <h4>Ended: {film.ended || "Ongoing"}</h4>
 
-                        <h4>Rating: {film.rt_score}%</h4>
+                        <h4>Runtime: {film.runtime || "Unknown"} minutes</h4>
+
+                        <h4>
+                            Rating: {film.rating.average || "Not rated"}
+                        </h4>
+
+                        <h4>Network: {film.network?.name || "Unknown"}</h4>
+
+                        <h4>Official website: {film.officialSite || "Not available"}</h4>
                     </div>
                 </>
             )}
