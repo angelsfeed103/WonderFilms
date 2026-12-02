@@ -5,7 +5,7 @@ const FilterInput = ({ filter, onFilterChange }) => {
             <input
                 type="text"
                 value={filter}
-                placeholder="Filter films by title or director"
+                placeholder="Filter series by name or genre"
                 onChange={(e) => onFilterChange(e.target.value)}
             />
         </div>
