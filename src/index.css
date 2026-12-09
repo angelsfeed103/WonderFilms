@@ -61,3 +61,455 @@ body::after {
   right: 0;
   border-left: 2px solid rgba(251, 191, 36, 0.35);
 }
+
+/* Contenedor principal de React */
+#root > div {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* 4. Barra Superior (.top-nav) estilo Letrero Luminoso de Entrada */
+.top-nav {
+  max-width: 1180px;
+  margin: 1.25rem auto 0;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  background: linear-gradient(180deg, #520d0d 0%, #2b0505 100%);
+  border: 2px solid var(--bulb-gold);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 0 25px rgba(251, 191, 36, 0.25);
+}
+
+.top-nav a {
+  font-family: 'Oswald', sans-serif;
+  color: #fde68a;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 1.1rem;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.3);
+  transition: all 0.25s ease;
+}
+
+.top-nav a:hover {
+  color: #ffffff;
+  background: rgba(251, 191, 36, 0.2);
+  border-color: var(--bulb-gold);
+  box-shadow: 0 0 12px var(--bulb-glow);
+}
+
+/* 5. Título Principal de HomePage (h1) convertido en Marquesina Old Hollywood */
+#root > div > h1 {
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.75rem;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.22), transparent 70%),
+    linear-gradient(180deg, #8b1d1d 0%, #520d0d 65%, #3a0707 100%);
+  border: 4px solid var(--bulb-gold);
+  border-radius: 0 0 10px 10px;
+  box-shadow:
+    0 0 35px rgba(251, 191, 36, 0.45),
+    0 15px 40px rgba(0, 0, 0, 0.9),
+    inset 0 0 22px rgba(0, 0, 0, 0.85),
+    inset 0 0 0 4px #451a03;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  color: #fffbeb;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 8px #ffffff,
+    0 0 18px var(--bulb-gold),
+    0 0 34px #d97706,
+    3px 3px 0px #2b0505;
+  position: relative;
+}
+
+/* Tiras de bombillas animadas arriba y abajo de "WONDERFILMS" */
+#root > div > h1::before,
+#root > div > h1::after {
+  content: "";
+  display: block;
+  height: 14px;
+  width: 100%;
+  background-image:
+    radial-gradient(circle at 9px 7px, #ffffff 2.5px, var(--bulb-gold) 4.5px, transparent 6.5px),
+    radial-gradient(circle at 27px 7px, #fef08a 2px, #d97706 4px, transparent 6px);
+  background-size: 36px 14px;
+  animation: marquee-chase 1.3s steps(2, end) infinite;
+}
+
+#root > div > h1::before { margin-bottom: 0.9rem; }
+#root > div > h1::after { margin-top: 0.9rem; }
+
+@keyframes marquee-chase {
+  0%, 100% {
+    background-position: 0 0, 0 0;
+    filter: drop-shadow(0 0 6px var(--bulb-glow));
+  }
+  50% {
+    background-position: 18px 0, -18px 0;
+    filter: drop-shadow(0 0 10px var(--bulb-glow));
+  }
+}
+
+/* 6. Barra de Controles (.top-controls) con diseño de Cinta de Película 35mm */
+.top-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: linear-gradient(180deg, #1f1612 0%, #120d0b 100%);
+  border-top: 3px solid #3a2f2a;
+  border-bottom: 3px solid #3a2f2a;
+  border-left: 2px solid #92400e;
+  border-right: 2px solid #92400e;
+  padding: 1.65rem 1.5rem;
+  margin-bottom: 2.25rem;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.85);
+}
+
+/* Perforaciones de cinta de película arriba y abajo de la barra de búsqueda */
+.top-controls::before,
+.top-controls::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 10px,
+    #e7dec8 10px,
+    #e7dec8 20px
+  );
+  opacity: 0.8;
+  animation: film-roll 8s linear infinite;
+}
+
+.top-controls::before { top: 5px; }
+.top-controls::after { bottom: 5px; }
+
+@keyframes film-roll {
+  from { background-position: 0 0; }
+  to { background-position: 200px 0; }
+}
+
+.filter input {
+  background-color: var(--marquee-cream);
+  color: var(--marquee-ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  padding: 0.65rem 1rem;
+  border: 2px solid #d97706;
+  border-radius: 4px;
+  min-width: 280px;
+  outline: none;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.filter input:focus {
+  border-color: var(--bulb-gold);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.55);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fde68a;
+}
+
+.controls select {
+  background-color: var(--velvet-red);
+  color: #fffbeb;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--bulb-gold);
+  border-radius: 4px;
+  cursor: pointer;
+  outline: none;
+}
+
+/* 7. Cuadrícula del Catálogo (.grid) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 1.75rem;
+}
+
+/* Enlace contenedor de cada FilmCard */
+.grid > a {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+}
+
+/* 8. Vitrina de Póster (.coin-card en FilmCard.jsx) */
+.coin-card {
+  width: 100%;
+  background: linear-gradient(160deg, #2d1e17 0%, #140e0b 100%);
+  border: 3px solid #b45309;
+  border-radius: 6px;
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+  position: relative;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.9),
+    inset 0 0 15px rgba(251, 191, 36, 0.22);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+/* Placa superior dorada en cada tarjeta */
+.coin-card::before {
+  content: "★ EN CARTELERA ★";
+  display: block;
+  text-align: center;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--bulb-gold);
+  background: rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+  padding: 0.25rem 0;
+  margin-bottom: 0.35rem;
+}
+
+/* Foco de luz (spotlight) iluminando el póster desde arriba */
+.coin-card::after {
+  content: "";
+  position: absolute;
+  top: 2.2rem;
+  left: 0.8rem;
+  right: 0.8rem;
+  height: 45%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(254, 243, 199, 0.26), transparent 75%);
+  pointer-events: none;
+  opacity: 0.65;
+  transition: opacity 0.3s ease;
+}
+
+.coin-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--bulb-gold);
+  box-shadow:
+    0 16px 35px rgba(0, 0, 0, 0.95),
+    0 0 22px rgba(251, 191, 36, 0.55),
+    inset 0 0 18px rgba(251, 191, 36, 0.3);
+}
+
+.coin-card:hover::after {
+  opacity: 1;
+}
+
+.coin-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.coin-image {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 1.5px solid #5c3a24;
+  filter: contrast(1.06) sepia(0.08);
+  transition: filter 0.35s ease;
+}
+
+.coin-card:hover .coin-image {
+  filter: contrast(1.1) sepia(0);
+}
+
+.coin-header h2 {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fffbeb;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+.symbol {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.82rem;
+  color: var(--bulb-gold);
+  letter-spacing: 0.08em;
+  margin-top: 0.2rem;
+}
+
+.coin-card > p {
+  font-size: 0.84rem;
+  color: #e2d5c1;
+  line-height: 1.35;
+}
+
+/* Último párrafo (Rating) convertido en boleto antiguo */
+.coin-card > p:last-child {
+  margin-top: 0.35rem;
+  background-color: var(--marquee-cream);
+  color: var(--marquee-ink);
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.6rem;
+  border: 1.5px dashed #78350f;
+  border-radius: 3px;
+  text-align: center;
+}
+
+/* 9. Página de Detalles (.coin-details-container en film-details.jsx) */
+.coin-details-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.25rem;
+  background: linear-gradient(160deg, #241712 0%, #120c0a 100%);
+  border: 3px solid var(--bulb-gold);
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 0 35px rgba(251, 191, 36, 0.3), 0 15px 40px rgba(0, 0, 0, 0.9);
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1.75rem 2.25rem;
+  align-items: start;
+}
+
+.coin-details-container > a {
+  grid-column: 1 / -1;
+  justify-self: start;
+  background: var(--velvet-red);
+  color: #fef3c7;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  padding: 0.5rem 1.1rem;
+  border: 1.5px solid var(--bulb-gold);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.coin-details-container > a:hover {
+  background: #8b1d1d;
+  box-shadow: 0 0 14px var(--bulb-glow);
+}
+
+.coin-detail-title {
+  grid-column: 1 / -1;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: #fffbeb;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 14px var(--bulb-gold), 2px 2px 0 #2b0505;
+  border-bottom: 2px solid rgba(251, 191, 36, 0.35);
+  padding-bottom: 0.75rem;
+}
+
+.coin-details-image {
+  width: 100%;
+  border-radius: 6px;
+  border: 3px solid #b45309;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.85), 0 0 15px rgba(251, 191, 36, 0.25);
+}
+
+.coin-details-container > p {
+  line-height: 1.7;
+  color: #f3ece1;
+  font-size: 1rem;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 1.25rem;
+  border-left: 3px solid var(--bulb-gold);
+  border-radius: 4px;
+}
+
+.coin-details-info {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+  background: var(--marquee-cream);
+  color: var(--marquee-ink);
+  padding: 1.25rem;
+  border: 2px dashed #78350f;
+  border-radius: 6px;
+}
+
+.coin-details-info h3,
+.coin-details-info h4 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* 10. Página About (.about en about.jsx) */
+.about {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2.5rem;
+  background: linear-gradient(160deg, #241712 0%, #120c0a 100%);
+  border: 3px solid var(--bulb-gold);
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 0 30px rgba(251, 191, 36, 0.25);
+}
+
+.about h1 {
+  font-family: 'Cinzel', serif;
+  color: #fffbeb;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 1.25rem;
+  text-shadow: 0 0 12px var(--bulb-gold);
+}
+
+.about p {
+  line-height: 1.75;
+  color: #e7dec8;
+  margin-bottom: 1rem;
+}
+
+/* 11. Mensajes de Carga y Error */
+.error {
+  background: #450a0a;
+  color: #fecaca;
+  border: 1px solid #ef4444;
+  padding: 1rem;
+  border-radius: 6px;
+  text-align: center;
+  margin: 1rem 0;
+}
+
+/* 12. Responsivo para pantallas pequeñas */
+@media (max-width: 720px) {
+  .coin-details-container {
+    grid-template-columns: 1fr;
+  }
+  .coin-details-info {
+    grid-column: 1;
+  }
+  .filter input {
+    min-width: 100%;
+  }
+}
