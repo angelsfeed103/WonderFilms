@@ -35,7 +35,16 @@ const AboutPage = () => {
         <h2>Equipo de desarrollo</h2>
         {integrantes.map((persona) => (
           <div key={persona.id}>
-            <img src={persona.foto} alt={`Foto de ${persona.nombre}`} />
+            <img
+              src={persona.foto}
+              alt={`Foto de ${persona.nombre}`}
+              style={{
+                width: "160px",
+                height: "160px",
+                objectFit: "cover",
+                borderRadius: "12px",
+              }}
+            />
             <h3>{persona.nombre}</h3>
             <p>{persona.biografia}</p>
           </div>
