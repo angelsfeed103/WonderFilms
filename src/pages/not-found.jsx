@@ -1,36 +1,22 @@
-import {Link} from 'react-router'
+import { Link } from "react-router";
 
 const NotFoundPage = () => {
-    return(
-        <div style={styles.container}>
-            <h1 style={styles.title}>404</h1>
-            <p style={styles.message}>
-                Opps the page yor're looking for does not exists!!
+    return (
+        <div className="not-found">
+            <span className="not-found-badge">★ ERROR 404 ★</span>
+            <h1>404 - Page Not Found</h1>
+            <p>
+                Oops! The page you're looking for is not on our marquee or does not exist.
             </p>
-            <Link to='/' style={styles.link}>Go back home!</Link>
+            <div className="not-found-ticket">
+                <h3>Status: Scene Missing</h3>
+                <h4>Please return to the main lobby to continue browsing.</h4>
+            </div>
+            <Link to="/" className="not-found-btn">
+                Back to Home
+            </Link>
         </div>
-    )
-}
+    );
+};
 
-const styles = {
-    container:{
-        textAlign: 'center',
-        padding: '80px 20px',
-        color: '#fff'
-    },
-    title: {
-        fontSize: '72px',
-        marginBottom: '20px'
-    },
-    message: {
-        fontSize: '18px',
-        marginBottom: '30px'
-    },
-    link:{
-        textDecoration: 'none',
-        color: '#007bff',
-        fontWeight: 'bold'
-    }
-}
-
-export default NotFoundPage
+export default NotFoundPage;

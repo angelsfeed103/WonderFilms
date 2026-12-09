@@ -1,4 +1,4 @@
- /* 1. Fuentes Old Hollywood desde Google Fonts */
+/* 1. Fuentes Old Hollywood desde Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Oswald:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600&display=swap');
 
 /* 2. Variables de Color (Paleta Cine Clásico) */
@@ -512,4 +512,92 @@ body::after {
   .filter input {
     min-width: 100%;
   }
+}
+
+/* 13. Página Error 404 (.not-found en not-found.jsx) */
+.not-found {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2.5rem;
+  background: linear-gradient(160deg, #241712 0%, #120c0a 100%);
+  border: 3px solid var(--bulb-gold);
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 0 30px rgba(251, 191, 36, 0.25), 0 15px 40px rgba(0, 0, 0, 0.9);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.not-found-badge {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.24em;
+  color: var(--bulb-gold);
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 4px;
+  padding: 0.3rem 1rem;
+}
+
+.not-found h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  color: #fffbeb;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 14px var(--bulb-gold), 2px 2px 0 #2b0505;
+  border-bottom: 2px solid rgba(251, 191, 36, 0.35);
+  padding-bottom: 0.75rem;
+  width: 100%;
+}
+
+.not-found > p {
+  line-height: 1.75;
+  color: #e7dec8;
+  font-size: 1.05rem;
+  max-width: 600px;
+}
+
+.not-found-ticket {
+  background: var(--marquee-cream);
+  color: var(--marquee-ink);
+  padding: 1rem 1.75rem;
+  border: 2px dashed #78350f;
+  border-radius: 6px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.not-found-ticket h3,
+.not-found-ticket h4 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.not-found-ticket h4 {
+  margin-top: 0.3rem;
+  font-weight: 500;
+}
+
+.not-found-btn {
+  margin-top: 0.5rem;
+  background: var(--velvet-red);
+  color: #fef3c7;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  padding: 0.65rem 1.4rem;
+  border: 1.5px solid var(--bulb-gold);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.not-found-btn:hover {
+  background: #8b1d1d;
+  box-shadow: 0 0 14px var(--bulb-glow);
 }
