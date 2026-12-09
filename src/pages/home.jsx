@@ -76,14 +76,22 @@ const HomePage = ({
             </div>
 
             {!loading && !error && (
-                <main className="grid">
-                    {filterFilms.map((film) => (
-                        <FilmCard
-                            film={film}
-                            key={film.id}
-                        />
-                    ))}
-                </main>
+                <>
+                    <main className="grid">
+                        {filterFilms.map((film) => (
+                            <FilmCard
+                                film={film}
+                                key={film.id}
+                            />
+                        ))}
+                    </main>
+
+                    {filterFilms.length === 0 && (
+                        <p className="empty-state">
+                            No se encontraron resultados con ese filtro.
+                        </p>
+                    )}
+                </>
             )}
         </div>
     );
