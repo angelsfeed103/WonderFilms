@@ -1,4 +1,4 @@
-
+import { useState } from "react";
 import FilmCard from "../components/FilmCard";
 import FilterInput from "../components/FilterInput";
 
@@ -11,11 +11,22 @@ const HomePage = ({
     loading,
     error
 }) => {
+    const [selectedGenre, setSelectedGenre] = useState("");
+
+    const genres = Array.from(
+        new Set(films.flatMap((film) => film.genres || []))
+    ).sort();
+
     const filterFilms = films.filter((film) => {
-        return (
-            film.name.toLowerCase().includes(filter.toLowerCase()) ||
-            film.genres.join(" ").toLowerCase().includes(filter.toLowerCase())
-        );
+        const query = filter.toLowerCase();
+        const matchesText =
+            (film.name || "").toLowerCase().includes(query) ||
+            (film.genres || []).join(" ").toLowerCase().includes(query);
+
+        const matchesGenre =
+            !selectedGenre || (film.genres || []).includes(selectedGenre);
+
+        return matchesText && matchesGenre;
     });
 
     return (
@@ -31,6 +42,22 @@ const HomePage = ({
                     filter={filter}
                     onFilterChange={setFilter}
                 />
+
+                <div className="controls">
+                    <label htmlFor="genre">Genre: </label>
+                    <select
+                        id="genre"
+                        value={selectedGenre}
+                        onChange={(e) => setSelectedGenre(e.target.value)}
+                    >
+                        <option value="">All genres</option>
+                        {genres.map((genre) => (
+                            <option key={genre} value={genre}>
+                                {genre}
+                            </option>
+                        ))}
+                    </select>
+                </div>
 
                 <div className="controls">
                     <label htmlFor="limit">Show page: </label>
